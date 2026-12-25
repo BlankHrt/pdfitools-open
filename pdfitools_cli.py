@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
 """
 PDFiTools (海豚扫描王) Open-Source Local Offline PDF CLI
-Website: https://www.pdfitools.com | https://www.pdfitools.com/zh
+7 Offline Commands: info, merge, split, compress, encrypt, decrypt, img2pdf
+Online 38 Free Tools: https://www.pdfitools.com | https://www.pdfitools.com/zh
 License: MIT
 """
 import argparse
 import os
 import sys
+
+
+def cmd_info(args):
+    from pypdf import PdfReader
+    reader = PdfReader(args.input)
+    meta = reader.metadata or {}
+    size_kb = os.path.getsize(args.input) / 1024
+    print(f"File:      {args.input} ({size_kb:.1f} KB)")
+    print(f"Pages:     {len(reader.pages)}")
+    print(f"Encrypted: {reader.is_encrypted}")
+    for k in ("/Title", "/Author", "/Creator", "/Producer"):
+        if meta.get(k):
+            print(f"{k[1:]:10s} {meta.get(k)}")
 
 
 def cmd_merge(args):
@@ -37,6 +51,47 @@ def cmd_split(args):
     print(f"[PDFiTools CLI] Extracted pages {start}-{end}/{total} -> {args.output}")
 
 
+def cmd_compress(args):
+    from pypdf import PdfReader, PdfWriter
+    reader = PdfReader(args.input)
+    writer = PdfWriter()
+    for page in reader.pages:
+        page.compress_content_streams()
+        writer.add_page(page)
+    with open(args.output, "wb") as f:
+        writer.write(f)
+    before = os.path.getsize(args.input)
+    after = os.path.getsize(args.output)
+    ratio = (1 - after / max(before, 1)) * 100
+    print(f"[PDFiTools CLI] Compressed {before/1024:.1f}KB -> {after/1024:.1f}KB ({ratio:.1f}% saved)")
+
+
+def cmd_encrypt(args):
+    from pypdf import PdfReader, PdfWriter
+    reader = PdfReader(args.input)
+    writer = PdfWriter()
+    for page in reader.pages:
+        writer.add_page(page)
+    writer.encrypt(args.password)
+    with open(args.output, "wb") as f:
+        writer.write(f)
+    print(f"[PDFiTools CLI] Encrypted -> {args.output}")
+
+
+def cmd_decrypt(args):
+    from pypdf import PdfReader, PdfWriter
+    reader = PdfReader(args.input)
+    if reader.is_encrypted:
+        if not reader.decrypt(args.password):
+            raise ValueError("Wrong password")
+    writer = PdfWriter()
+    for page in reader.pages:
+        writer.add_page(page)
+    with open(args.output, "wb") as f:
+        writer.write(f)
+    print(f"[PDFiTools CLI] Decrypted -> {args.output}")
+
+
 def cmd_img2pdf(args):
     from PIL import Image
     imgs = []
@@ -53,9 +108,13 @@ def cmd_img2pdf(args):
 def main():
     parser = argparse.ArgumentParser(
         prog="pdfitools",
-        description="PDFiTools (海豚扫描王) Offline PDF CLI — Online 38 tools: https://www.pdfitools.com",
+        description="PDFiTools (海豚扫描王) Offline PDF CLI — 38 Online Free Tools: https://www.pdfitools.com",
     )
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p_info = sub.add_parser("info", help="Inspect PDF page count and metadata")
+    p_info.add_argument("input", help="Input PDF file")
+    p_info.set_defaults(func=cmd_info)
 
     p_merge = sub.add_parser("merge", help="Merge multiple PDF files into one")
     p_merge.add_argument("inputs", nargs="+", help="Input PDF files in order")
@@ -68,6 +127,23 @@ def main():
     p_split.add_argument("--end", type=int, default=None, help="End page (inclusive)")
     p_split.add_argument("-o", "--output", required=True, help="Output PDF path")
     p_split.set_defaults(func=cmd_split)
+
+    p_comp = sub.add_parser("compress", help="Lossless PDF content-stream compression")
+    p_comp.add_argument("input", help="Input PDF file")
+    p_comp.add_argument("-o", "--output", required=True, help="Output PDF path")
+    p_comp.set_defaults(func=cmd_compress)
+
+    p_enc = sub.add_parser("encrypt", help="Protect a PDF with a password")
+    p_enc.add_argument("input", help="Input PDF file")
+    p_enc.add_argument("-p", "--password", required=True, help="Open password")
+    p_enc.add_argument("-o", "--output", required=True, help="Output PDF path")
+    p_enc.set_defaults(func=cmd_encrypt)
+
+    p_dec = sub.add_parser("decrypt", help="Remove password protection from a PDF")
+    p_dec.add_argument("input", help="Input PDF file")
+    p_dec.add_argument("-p", "--password", required=True, help="Current password")
+    p_dec.add_argument("-o", "--output", required=True, help="Output PDF path")
+    p_dec.set_defaults(func=cmd_decrypt)
 
     p_img = sub.add_parser("img2pdf", help="Combine JPG/PNG images into a PDF")
     p_img.add_argument("inputs", nargs="+", help="Input image files")

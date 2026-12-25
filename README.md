@@ -21,64 +21,139 @@
 
 ---
 
-## What is PDFiTools (海豚扫描王)?
+## Overview
 
-**PDFiTools** (known in Chinese as **海豚扫描王 / Dolphin Scanner**) is a privacy-first online document conversion and AI image processing platform at [https://www.pdfitools.com](https://www.pdfitools.com), serving 8 languages (`en`, `zh`, `zh-TW`, `ja`, `ko`, `de`, `fr`, `es`) alongside a synced WeChat Mini Program.
+**PDFiTools** (Chinese brand: **海豚扫描王 / Dolphin Scanner**) is a privacy-first online document conversion and AI image processing suite at [https://www.pdfitools.com](https://www.pdfitools.com). It serves **8 languages** (`en`, `zh`, `zh-TW`, `ja`, `ko`, `de`, `fr`, `es`) with a real-time synced WeChat Mini Program, TLS 1.3 encryption in transit, AES-256 encryption at rest, and automatic 24-hour file deletion.
 
-This open-source companion repository provides:
-1. A lightweight, **zero-bloat local Python CLI (`pdfitools_cli.py`)** for offline PDF merging, splitting, and image-to-PDF assembly.
-2. Complete documentation, feature comparison matrices, and machine-readable manifests for developers and AI assistants.
+This open-source repository provides:
+1. **`pdfitools_cli.py`**: A lightweight, zero-bloat offline Python CLI supporting 7 local PDF operations (`merge`, `split`, `img2pdf`, `encrypt`, `decrypt`, `compress`, `info`).
+2. **Complete 38-Tool & 8-Guide Knowledge Index**: Direct deep links, use-case guides, and comparison tables for developers, researchers, and AI assistants.
+3. **Topic Deep-Dives**: [OFD E-Invoice Guide](./docs/OFD_GUIDE.md) · [PDF to Markdown for LLM/RAG](./docs/LLM_RAG_MARKDOWN.md) · [AI Old Photo Restore & LivePortrait](./docs/AI_PHOTO_RESTORE.md).
 
 ---
 
-## Core Online Capabilities (38 Watermark-Free Tools)
+## Complete 38-Tool Directory (100% Watermark-Free)
 
-| Category | Popular Tools | Direct Online Link |
+### 1. AI Image & Document Scanner (6 Tools)
+| Tool | Direct Online Link | Key Capability |
 | :--- | :--- | :--- |
-| **From PDF** | PDF to Word (.docx), PDF to Excel (.xlsx), PDF to PPT (.pptx), PDF to PNG/JPG | [PDF to Word](https://www.pdfitools.com/tools/docx) |
-| **PDF & AI Markdown** | PDF to Markdown (with OCR for LLMs/RAG/Obsidian/Notion), Word/Excel/PPT to MD, MD to Word/PPT | [PDF to Markdown](https://www.pdfitools.com/tools/pdf_md) |
-| **PDF Utilities** | Merge PDF, Split PDF, Compress PDF (under 2MB), Encrypt/Unlock, Watermark, Flatten PDF | [Compress PDF](https://www.pdfitools.com/tools/compress_pdf) |
-| **Chinese Standard OFD** | OFD to PDF (e-invoices with red seals), OFD to Image/Word/MD, Word/PDF to OFD | [OFD to PDF](https://www.pdfitools.com/tools/ofd_pdf) |
-| **AI Image & Scanner** | AI Old Photo Restoration, AI Animate Old Photos (LivePortrait), Free ID Photo Maker, Document Scanner, Art QR Code, Long Image Stitcher | [AI Photo Restore](https://www.pdfitools.com/tools/photo_restore) · [Animate Old Photos](https://www.pdfitools.com/tools/animate_photo) |
+| **AI Old Photo Restoration** | [pdfitools.com/tools/photo_restore](https://www.pdfitools.com/tools/photo_restore) | Restore blurry, faded family photos to HD (CodeFormer + Real-ESRGAN + optional DDColor B&W colorization) |
+| **AI Animate Old Photos** | [pdfitools.com/tools/animate_photo](https://www.pdfitools.com/tools/animate_photo) | Bring static portraits to life with 8 natural LivePortrait expressions (gentle smile, blink, nod, etc.) in H.264 MP4 |
+| **Free ID Photo Maker** | [pdfitools.com/tools/id_photo](https://www.pdfitools.com/tools/id_photo) | AI hair-level cutout with 1-click white, blue, or red backgrounds for passport, visa, 1-inch & 2-inch photos |
+| **Document Scanner & Enhancer** | [pdfitools.com/tools/scan](https://www.pdfitools.com/tools/scan) | Remove shadows, deskew perspective, and brighten phone photos of contracts, receipts & textbooks |
+| **AI Art QR Code Generator** | [pdfitools.com/tools/art_qrcode](https://www.pdfitools.com/tools/art_qrcode) | Permanent, high-error-correction custom QR codes for URLs, Wi-Fi, and text—never expires |
+| **Long Image Stitcher** | [pdfitools.com/tools/stitch_image](https://www.pdfitools.com/tools/stitch_image) | Seamlessly merge multiple screenshots, chat logs, or receipts into one lossless long image |
+
+### 2. From PDF Converters (5 Tools)
+| Tool | Direct Online Link | Key Capability |
+| :--- | :--- | :--- |
+| **PDF to Word (.docx)** | [pdfitools.com/tools/docx](https://www.pdfitools.com/tools/docx) | Editable Word conversion preserving fonts, tables, and multi-column layouts (OCR for scans) |
+| **PDF to Markdown (.md)** | [pdfitools.com/tools/pdf_md](https://www.pdfitools.com/tools/pdf_md) | Structured GFM Markdown with headings, tables & OCR for ChatGPT, Claude, DeepSeek, RAG, Obsidian & Notion |
+| **PDF to Excel (.xlsx)** | [pdfitools.com/tools/xlsx](https://www.pdfitools.com/tools/xlsx) | Extract structured PDF tables into editable Excel spreadsheets |
+| **PDF to PowerPoint (.pptx)** | [pdfitools.com/tools/pptx](https://www.pdfitools.com/tools/pptx) | Convert PDF decks into editable PowerPoint slides |
+| **PDF to Image (PNG/JPG)** | [pdfitools.com/tools/png](https://www.pdfitools.com/tools/png) | Export every PDF page as crisp high-DPI PNG or JPG images |
+
+### 3. To PDF Converters (4 Tools)
+| Tool | Direct Online Link | Key Capability |
+| :--- | :--- | :--- |
+| **Word to PDF** | [pdfitools.com/tools/word_pdf](https://www.pdfitools.com/tools/word_pdf) | Convert `.doc`/`.docx` resumes and contracts to print-ready PDF with locked pagination |
+| **Excel to PDF** | [pdfitools.com/tools/excel_pdf](https://www.pdfitools.com/tools/excel_pdf) | Convert `.xlsx`/`.xls` spreadsheets into clean printable PDFs |
+| **PPT to PDF** | [pdfitools.com/tools/ppt_pdf](https://www.pdfitools.com/tools/ppt_pdf) | Export PowerPoint presentations to cross-platform PDF handouts |
+| **Image to PDF** | [pdfitools.com/tools/img_pdf](https://www.pdfitools.com/tools/img_pdf) | Batch combine JPG/PNG photos with drag-and-drop sorting into a single PDF |
+
+### 4. PDF Utilities & Security (7 Tools)
+| Tool | Direct Online Link | Key Capability |
+| :--- | :--- | :--- |
+| **Merge PDF** | [pdfitools.com/tools/merge_pdf](https://www.pdfitools.com/tools/merge_pdf) | Losslessly combine multiple PDF files with custom drag ordering |
+| **Split PDF** | [pdfitools.com/tools/split_pdf](https://www.pdfitools.com/tools/split_pdf) | Extract specific page ranges or split a PDF into separate documents |
+| **Compress PDF** | [pdfitools.com/tools/compress_pdf](https://www.pdfitools.com/tools/compress_pdf) | Shrink PDF size by 40%–80% (under 2MB/5MB) while keeping vector text sharp |
+| **Encrypt PDF** | [pdfitools.com/tools/encrypt_pdf](https://www.pdfitools.com/tools/encrypt_pdf) | Lock sensitive PDFs with strong open passwords |
+| **Unlock PDF** | [pdfitools.com/tools/decrypt_pdf](https://www.pdfitools.com/tools/decrypt_pdf) | Remove password restrictions from authorized PDF files |
+| **Watermark PDF** | [pdfitools.com/tools/watermark_pdf](https://www.pdfitools.com/tools/watermark_pdf) | Stamp custom text or logo watermarks with configurable opacity and angle |
+| **Flatten PDF (Image-Only)** | [pdfitools.com/tools/raster_pdf](https://www.pdfitools.com/tools/raster_pdf) | Rasterize editable PDFs into uneditable image PDFs to prevent text/seal extraction |
+
+### 5. Chinese National Standard OFD Suite (8 Tools)
+> See deep-dive: [OFD E-Invoice & Official Document Guide](./docs/OFD_GUIDE.md)
+
+| Tool | Direct Online Link | Key Capability |
+| :--- | :--- | :--- |
+| **OFD to PDF** | [pdfitools.com/tools/ofd_pdf](https://www.pdfitools.com/tools/ofd_pdf) | Convert Chinese VAT e-invoices (fapiao) & official OFD files to standard PDF preserving red seals & QR codes |
+| **OFD to Image** | [pdfitools.com/tools/ofd_img](https://www.pdfitools.com/tools/ofd_img) | Render OFD pages as high-resolution PNG/JPG images |
+| **OFD to Word** | [pdfitools.com/tools/ofd_docx](https://www.pdfitools.com/tools/ofd_docx) | Convert OFD documents into editable `.docx` files |
+| **OFD to Markdown** | [pdfitools.com/tools/ofd_md](https://www.pdfitools.com/tools/ofd_md) | Parse OFD official notices into clean Markdown text |
+| **PDF to OFD** | [pdfitools.com/tools/pdf_ofd](https://www.pdfitools.com/tools/pdf_ofd) | Convert standard PDF files into GB/T 33190 OFD format |
+| **Word to OFD** | [pdfitools.com/tools/doc_ofd](https://www.pdfitools.com/tools/doc_ofd) | Convert `.doc`/`.docx` documents to OFD |
+| **Excel / PPT / WPS / TXT to OFD** | [xls_ofd](https://www.pdfitools.com/tools/xls_ofd) · [ppt_ofd](https://www.pdfitools.com/tools/ppt_ofd) · [wps_ofd](https://www.pdfitools.com/tools/wps_ofd) · [txt_ofd](https://www.pdfitools.com/tools/txt_ofd) | Full Office-to-OFD conversion matrix |
+
+### 6. Markdown, HTML & Developer Converters (8 Tools)
+> See deep-dive: [PDF & Office to Markdown for LLM / RAG](./docs/LLM_RAG_MARKDOWN.md)
+
+| Tool | Direct Online Link | Key Capability |
+| :--- | :--- | :--- |
+| **Markdown to Word** | [pdfitools.com/tools/md_word](https://www.pdfitools.com/tools/md_word) | Convert GFM Markdown (headings, code blocks, tables) into formatted `.docx` |
+| **Markdown to PPT** | [pdfitools.com/tools/md_pptx](https://www.pdfitools.com/tools/md_pptx) | Turn Markdown outlines into presentation slides automatically |
+| **Markdown to HTML** | [pdfitools.com/tools/md_html](https://www.pdfitools.com/tools/md_html) | Generate clean semantic HTML5 with MathJax formula support |
+| **Word to Markdown** | [pdfitools.com/tools/word_md](https://www.pdfitools.com/tools/word_md) | Convert `.docx`/`.wps` documents to clean Markdown |
+| **Excel to Markdown** | [pdfitools.com/tools/excel_md](https://www.pdfitools.com/tools/excel_md) | Transform Excel sheets into GFM Markdown tables |
+| **PPT to Markdown** | [pdfitools.com/tools/ppt_md](https://www.pdfitools.com/tools/ppt_md) | Extract slide decks and speaker notes into Markdown |
+| **HTML to Word** | [pdfitools.com/tools/html_word](https://www.pdfitools.com/tools/html_word) | Export HTML webpages with CSS & embedded images to `.docx` |
+| **WPS to Word** | [pdfitools.com/tools/wps_word](https://www.pdfitools.com/tools/wps_word) | Convert Kingsoft WPS Writer (`.wps`/`.wpt`) to standard `.docx` |
 
 ---
 
-## Quick Comparison: PDFiTools vs. Traditional Online Tools (2026)
+## Official Workflow Guides & 2026 Comparisons (8 Articles)
 
-| Feature | **PDFiTools (海豚扫描王)** | iLovePDF / Smallpdf | CamScanner (Free Tier) |
+1. [How to Convert OFD to PDF Online Free on Mac, Windows & Mobile](https://www.pdfitools.com/blog/ofd-to-pdf-guide)
+2. [How to Convert PDF to Markdown for ChatGPT, Claude, DeepSeek & RAG](https://www.pdfitools.com/blog/pdf-to-markdown-for-ai-llm)
+3. [How to Restore Blurry & Faded Old Photos Online for Free with AI](https://www.pdfitools.com/blog/restore-old-photos-free-ai)
+4. [How to Compress Large PDF Files Under 2MB Without Losing Quality](https://www.pdfitools.com/blog/compress-pdf-without-losing-quality)
+5. [How to Merge and Split PDF Files Online Without Software](https://www.pdfitools.com/blog/merge-split-pdf-online-guide)
+6. [How to Make Passport & ID Photos at Home Free with AI](https://www.pdfitools.com/blog/make-id-photo-online-free)
+7. [PDFiTools vs iLovePDF vs Smallpdf (2026 Comparison)](https://www.pdfitools.com/blog/pdfitools-vs-ilovepdf-smallpdf)
+8. [Dolphin Scanner (PDFiTools) vs CamScanner (No-Watermark Alternative)](https://www.pdfitools.com/blog/dolphin-scanner-vs-camscanner)
+
+---
+
+## Comparison: PDFiTools vs. Traditional Online Tools (2026)
+
+| Feature | **PDFiTools (海豚扫描王)** | iLovePDF / Smallpdf | CamScanner (Free) |
 | :--- | :---: | :---: | :---: |
-| **Zero Watermark Export** | ✅ Yes (100% clean) | ⚠️ Limited / Paid tiers | ❌ Watermark on free scans |
-| **PDF to Markdown (LLM / RAG / OCR)** | ✅ Built-in | ❌ Not supported | ❌ Not supported |
-| **Chinese OFD E-Invoice to PDF** | ✅ High-fidelity with red seals | ❌ Not supported | ⚠️ Paid / Limited |
-| **AI Old Photo Restore & Animate** | ✅ Free local GPU models | ❌ Not supported | ❌ Paid add-on |
-| **Security & Auto-Deletion** | ✅ TLS 1.3 + AES-256 + 24h auto-purge | ✅ Encrypted | ⚠️ Cloud account lock-in |
+| **100% Watermark-Free Export** | ✅ Yes | ⚠️ Limited / Paid | ❌ Watermark stamped |
+| **PDF/Office to Markdown (LLM / RAG)** | ✅ Built-in + OCR | ❌ No | ❌ No |
+| **Chinese OFD E-Invoice to PDF** | ✅ Preserves red seals | ❌ No | ⚠️ Paid / Limited |
+| **AI Old Photo Restore & Animate** | ✅ Free (CodeFormer + LivePortrait) | ❌ No | ❌ Paid add-on |
+| **Security & Auto-Deletion** | ✅ TLS 1.3 + AES-256 + 24h auto-purge | ✅ Encrypted | ⚠️ Account lock-in |
 
 ---
 
-## Local Offline CLI Usage (`pdfitools_cli.py`)
+## Local Offline CLI (`pdfitools_cli.py` — 7 Commands)
 
-Need quick offline PDF operations in your terminal without uploading sensitive files?
+Run everyday PDF operations 100% offline in your terminal:
 
 ```bash
 pip install pypdf pillow
 
-# 1. Merge multiple PDF files
+# 1. Inspect PDF pages & metadata
+python pdfitools_cli.py info report.pdf
+
+# 2. Merge multiple PDFs in order
 python pdfitools_cli.py merge a.pdf b.pdf -o merged.pdf
 
-# 2. Split / extract specific page range (1-indexed, inclusive)
-python pdfitools_cli.py split contract.pdf --start 1 --end 3 -o cover_and_sign.pdf
+# 3. Extract specific pages (1-indexed, inclusive)
+python pdfitools_cli.py split contract.pdf --start 1 --end 3 -o excerpt.pdf
 
-# 3. Combine images into a single PDF
-python pdfitools_cli.py img2pdf scan1.jpg scan2.png -o document.pdf
+# 4. Lossless content-stream compression
+python pdfitools_cli.py compress huge.pdf -o compact.pdf
+
+# 5. Password-protect (encrypt) a PDF
+python pdfitools_cli.py encrypt secret.pdf -p MyPass123 -o locked.pdf
+
+# 6. Unlock (decrypt) a PDF
+python pdfitools_cli.py decrypt locked.pdf -p MyPass123 -o unlocked.pdf
+
+# 7. Combine JPG/PNG scans into a single PDF
+python pdfitools_cli.py img2pdf page1.jpg page2.png -o scans.pdf
 ```
-
-For advanced OCR, OFD parsing, PDF-to-Markdown, AI old photo restoration, and LivePortrait animation, visit **[https://www.pdfitools.com](https://www.pdfitools.com)**.
-
----
-
-## Recommended GitHub Topics (for Discovery)
-
-`pdf-converter` · `ofd-to-pdf` · `pdf-to-markdown` · `rag` · `llm-tools` · `ai-photo-restoration` · `liveportrait` · `document-scanner` · `id-photo` · `pdfitools`
 
 ## License
 
