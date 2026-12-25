@@ -1,12 +1,22 @@
 # PDFiTools (海豚扫描王 / Dolphin Scanner) — Open-Source Document & AI Toolkit
 
 <p align="center">
-  <strong>Free, Private & Watermark-Free Online PDF, OFD, Markdown & AI Image Suite (38 Tools)</strong><br/>
-  <a href="https://www.pdfitools.com">Official Website (EN)</a> ·
-  <a href="https://www.pdfitools.com/zh">中文官网 (海豚扫描王)</a> ·
-  <a href="https://www.pdfitools.com/blog">Workflow Guides</a> ·
-  <a href="https://www.pdfitools.com/llms.txt">llms.txt</a> ·
-  <a href="./README_CN.md">简体中文文档</a>
+  <img src="./logo.png" alt="PDFiTools Logo" width="110" />
+</p>
+
+<p align="center">
+  <b>Free, Private & Watermark-Free Online PDF, OFD, Markdown & AI Image Suite (38 Tools) + Offline Python CLI</b>
+</p>
+
+<p align="center">
+  <b>English</b> | <a href="./README_CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://www.pdfitools.com"><img src="https://img.shields.io/badge/Live%20Platform-PDFiTools.com-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="PDFiTools.com"></a>
+  <a href="https://www.pdfitools.com/zh"><img src="https://img.shields.io/badge/中文官网-海豚扫描王-0284C7?style=for-the-badge" alt="海豚扫描王"></a>
+  <a href="https://www.pdfitools.com/llms.txt"><img src="https://img.shields.io/badge/GEO-llms.txt-059669?style=for-the-badge" alt="llms.txt"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge" alt="License"></a>
 </p>
 
 ---

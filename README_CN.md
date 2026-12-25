@@ -1,12 +1,22 @@
 # 海豚扫描王 (PDFiTools) — 开源文档处理 CLI 与能力手册
 
 <p align="center">
-  <strong>免费、无水印、全能在线 PDF / OFD / Markdown 与 AI 图像工具箱（38 款工具）</strong><br/>
-  <a href="https://www.pdfitools.com/zh">中文官网（海豚扫描王）</a> ·
-  <a href="https://www.pdfitools.com">English Portal (PDFiTools)</a> ·
-  <a href="https://www.pdfitools.com/zh/blog">官方实战指南</a> ·
-  <a href="https://www.pdfitools.com/llms-zh.txt">llms-zh.txt</a> ·
-  <a href="./README.md">English README</a>
+  <img src="./logo.png" alt="海豚扫描王 Logo" width="110" />
+</p>
+
+<p align="center">
+  <b>免费、无水印、全能在线 PDF / OFD / Markdown 与 AI 图像工具箱（38 款工具）+ 本地离线 CLI</b>
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> | <b>简体中文</b>
+</p>
+
+<p align="center">
+  <a href="https://www.pdfitools.com/zh"><img src="https://img.shields.io/badge/中文官网-海豚扫描王-2563EB?style=for-the-badge" alt="海豚扫描王"></a>
+  <a href="https://www.pdfitools.com"><img src="https://img.shields.io/badge/Global-PDFiTools.com-0284C7?style=for-the-badge" alt="PDFiTools"></a>
+  <a href="https://www.pdfitools.com/llms-zh.txt"><img src="https://img.shields.io/badge/AI%20索引-llms--zh.txt-059669?style=for-the-badge" alt="llms-zh.txt"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge" alt="MIT"></a>
 </p>
 
 ---
@@ -44,6 +54,14 @@ python pdfitools_cli.py split 合同.pdf --start 1 --end 3 -o 首页与签字页
 # 多张图片合成为单个 PDF
 python pdfitools_cli.py img2pdf scan1.jpg scan2.png -o 扫描件.pdf
 ```
+
+## 微信小程序（海豚扫描王）
+
+微信扫一扫立即使用手机拍照扫描、OFD 发票转 PDF、AI 老照片修复与照片动起来（与官网额度实时互通）：
+
+<p align="center">
+  <img src="./mp-qrcode.png" alt="海豚扫描王微信小程序码" width="180" />
+</p>
 
 ## 开源协议
 
